@@ -46,6 +46,9 @@ function App() {
   });
 
   const [clothingItems, setClothingItems] = useState([]);
+  // "loading" | "ready" | "error". The API can take 30-50s to wake up on
+  // Render's free tier, so Main shows a message while items are loading.
+  const [itemsStatus, setItemsStatus] = useState("loading");
   const [currentTemperatureUnit, setCurrentTemperatureUnit] = useState("F");
   const [currentUser, setCurrentUser] = useState(null);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -205,8 +208,12 @@ function App() {
     getItems()
       .then(({ data }) => {
         setClothingItems(data);
+        setItemsStatus("ready");
       })
-      .catch(console.error);
+      .catch((err) => {
+        console.error(err);
+        setItemsStatus("error");
+      });
   }, []);
 
   useEffect(() => {
@@ -257,6 +264,7 @@ function App() {
                 element={
                   <Main
                     clothingItems={clothingItems}
+                    itemsStatus={itemsStatus}
                     weatherData={weatherData}
                     handleCardClick={handleCardClick}
                     onCardLike={handleCardLike}

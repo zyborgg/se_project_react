@@ -25,6 +25,17 @@
   margin: -20px 0 24px;
 }
 
+.cards__status {
+  font-family: "Cabinent Grotesk", Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  line-height: 1.4;
+  max-width: 520px;
+  margin: 0 0 24px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
 /* Tablet */
 @media screen and (max-width: 768px) {
   .cards__list {
